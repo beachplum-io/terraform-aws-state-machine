@@ -1,0 +1,28 @@
+---
+Role:
+  Name: example-state-machine
+  InlinePolicies:
+    DynamoDB:
+      Version: "2012-10-17"
+      Statement:
+        - Effect: Allow
+          Action: dynamodb:Query
+          Resource: "*"
+StateMachine:
+  Name: example-state-machine
+  Definition:
+    QueryLanguage: JSONata
+    StartAt: Query
+    States:
+      Query:
+        Type: Task
+        Resource: arn:aws:states:::aws-sdk:dynamodb:query
+        End: true
+        Arguments:
+          TableName: example-table
+          KeyConditionExpression: "#PK=:PK"
+          ExpressionAttributeNames:
+            "#PK": "PK"
+          ExpressionAttributeValues:
+            ":PK":
+              S: "example-pkey"
